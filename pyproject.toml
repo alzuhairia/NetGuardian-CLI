@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netguardian-cli"
+version = "1.0.0"
+description = "Outil de diagnostic réseau complet (Scapy, Asyncio, Rich)"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Network Wizard" }]
+dependencies = [
+    "typer[all]>=0.9.0",
+    "rich>=13.0.0",
+    "scapy>=2.5.0",
+    "psutil>=5.9.0",
+    "requests>=2.31.0",
+]
+
+[project.scripts]
+netguardian = "netguardian_cli.main:run"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["netguardian_cli*"]
